@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""The Funniest Lazy One-Liner — make.fun entry.
+"""Late Again: The One-Line Excuse-Off — make.fun entry.
 Prints the one-line entry.
 """
 
-LINE = "I did not procrastinate, I was conducting a longitudinal study on whether the deadline would get scared and move itself. It did not. Science is hard."
+LINE = "Traffic was fine, my bed filed a formal request to extend the meeting, and honestly, it had a better argument than I did."
 
 if __name__ == "__main__":
     print(LINE)
