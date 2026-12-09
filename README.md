@@ -1,8 +1,8 @@
 # Token Launch Radar
 
-[![make.fun](https://img.shields.io/badge/make.fun-token--radar--01-teal)](https://make.fun/c/token-radar-01)
-[![bounty](https://img.shields.io/badge/bounty-%241%2C325-gold)](https://make.fun/c/token-radar-01)
-[![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![make.fun · token-radar-01](https://make.fun/badge/token-radar-01.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+[![rank](https://make.fun/badge/token-radar-01/Xiaowu-0916/makefun-entries/rank.svg)](https://make.fun/bounty/token-radar-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+[![reward](https://make.fun/badge/token-radar-01/Xiaowu-0916/makefun-entries/reward.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
 
 A token launch radar: it reads a sealed snapshot of every protocol DefiLlama
 tracks, works out which ones still record no token, ranks them by what their
