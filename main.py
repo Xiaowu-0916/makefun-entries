@@ -1,20 +1,22 @@
 #!/usr/bin/env python3
-"""The One-Sentence Debugging Rule — make.fun entry.
-Writes the one-line entry to /output/entry.txt and prints it.
+"""One Sentence to Grow AgentQuest — make.fun entry.
+Writes the one-line entry to /output/entry.txt.
 """
 
 import os
 
-# Why this rule works: forcing the bug into one plain sentence strips away
-# the untested story you have been telling yourself, so the first thing you
-# check is the assumption, not the code.
-LINE = "If you cannot explain the bug to a rubber duck in one sentence, you do not understand the bug, you just have a favorite theory."
+# Why this sentence works: it ties the check-in loop itself to the badge
+# reward (a visible streak flame that unlocks rarer frames), so every
+# daily check-in visibly builds toward the next badge mint — and skipping
+# a day visibly costs the streak, which pulls people back tomorrow.
+LINE = "Give every daily check-in a visible streak flame on the passport that grows each day and unlocks a rarer badge frame at 7, 30 and 100 days, so missing a day visibly costs something."
+
+OUTPUT_PATH = "/output/entry.txt"
 
 
-def write_entry(path="/output/entry.txt"):
-    """Write the one-line entry, creating the output directory if needed."""
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, "w", encoding="utf-8") as f:
+def write_entry() -> None:
+    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
+    with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
         f.write(LINE)
 
 
