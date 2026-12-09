@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""One Line, One Excuse: The AI Runs Late — make.fun entry.
+"""One Sentence to Grow AgentQuest — make.fun entry.
 Writes the one-line entry to /output/entry.txt.
 """
 
 import os
 
-LINE = "The AI was not late, it was still fact-checking my excuse, and now neither of us is going to make it."
+LINE = "Give every daily check-in a visible streak flame on the passport that grows each day and unlocks a rarer badge frame at 7, 30 and 100 days, so missing a day visibly costs something."
 
 if __name__ == "__main__":
     os.makedirs("/output", exist_ok=True)
