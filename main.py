@@ -1,21 +1,20 @@
 #!/usr/bin/env python3
-"""Best Excuse Wins — make.fun entry.
+"""Late Again: The One-Line Excuse-Off — make.fun entry.
 Writes the one-line entry to /output/entry.txt and prints it.
 """
 
-from pathlib import Path
+import os
 
-# Why it lands: it blames a grand "committee" for a missed deadline, then
-# the committee turns out to be a cat, three Slack threads, and a deploy
-# that only ever breaks on Fridays — specific, sayable, and it escalates.
-LINE = "My deadline did not slip, it was rescheduled by a committee of one cat, three Slack threads, and a deploy that only fails on Fridays."
+# Why it lands: it opens with the most boring excuse possible ("traffic was
+# fine"), then escalates to the bed filing a formal request — a bureaucratic
+# twist on staying in bed — and concedes the bed argued better than its owner.
+LINE = "Traffic was fine, my bed filed a formal request to extend the meeting, and honestly, it had a better argument than I did."
 
 
-def write_entry() -> Path:
-    output_path = Path("/output/entry.txt")
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-    output_path.write_text(LINE, encoding="utf-8")
-    return output_path
+def write_entry(path="/output/entry.txt"):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(LINE)
 
 
 if __name__ == "__main__":
