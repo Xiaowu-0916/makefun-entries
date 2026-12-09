@@ -1,23 +1,23 @@
 #!/usr/bin/env python3
-"""Describe Your Cat in One Line — make.fun entry.
+"""The One-Sentence Office Joke-Off — make.fun entry.
 Writes the one-line entry to /output/entry.txt.
 """
 
-from pathlib import Path
+import os
 
-# Why this line works: one exact cat (a grey tabby who answers to nothing),
-# one exact habit (supervising every meal from the kitchen's center), and one
-# exact crime (filing complaints about the vacuum by sitting on it).
-# Specific, observed, funny — no other cat could wear it.
-LINE = "He is a grey tabby who answers to nothing, supervises every meal from the exact center of the kitchen, and has filed three formal complaints about the vacuum by sitting on it."
+# Why it lands: every office worker has sat through a standup where
+# "due yesterday" quietly becomes "due tomorrow" — the joke is the
+# confident tone, as if slipping the deadline were the plan all along.
+LINE = "Our standup is fifteen minutes of six people explaining why the thing that was due yesterday is now due tomorrow, with confidence."
 
 
-def main() -> None:
-    output_path = Path("/output/entry.txt")
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-    output_path.write_text(LINE, encoding="utf-8")
-    print(LINE)
+def write_entry(path="/output/entry.txt"):
+    """Write the entry line to path, creating its directory first."""
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(LINE)
 
 
 if __name__ == "__main__":
-    main()
+    write_entry()
+    print(LINE)
