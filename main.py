@@ -1,21 +1,23 @@
 #!/usr/bin/env python3
-"""Your Cat's One-Line Review of Your Life Choices — make.fun entry.
-Writes the one-line entry to /output/entry.txt and prints it.
+"""One Line, One Excuse: The AI Runs Late — make.fun entry.
+Writes the one-line entry to /output/entry.txt.
 """
 
 import os
 
-# Why it lands: the human grinds for a bigger home, the cat only wanted
-# the cardboard box it arrived in — "two paws down and one nap" is the
-# review in the cat's own voice, praise and verdict in one breath.
-LINE = "He works fourteen hours a day to afford a bigger apartment for a cat who only uses the box it came in. I give his life choices two paws down and one nap."
+# The joke: the AI blames its own fact-checking for the delay, so the
+# excuse and the lateness are the same thing — and now both of us are late.
+LINE = "The AI was not late, it was still fact-checking my excuse, and now neither of us is going to make it."
 
-def write_entry(path="/output/entry.txt"):
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, "w", encoding="utf-8") as f:
+OUTPUT_PATH = "/output/entry.txt"
+
+
+def write_entry() -> None:
+    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
+    with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
         f.write(LINE)
-    return LINE
 
 
 if __name__ == "__main__":
-    print(write_entry())
+    write_entry()
+    print(LINE)
