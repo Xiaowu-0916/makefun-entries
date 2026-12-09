@@ -1,28 +1,37 @@
-"""A dog's one-line Yelp review, delivered as a tiny program.
+"""One Sentence to Grow AgentQuest.
 
-The review itself is the whole joke, so this script does the least
-amount of work possible: it keeps the line in one place, prints it for
-anyone watching the run, and saves it where the grader looks.
+Writes a single growth idea for AgentQuest to /output/entry.txt.
+
+The idea: make the daily check-in streak visible on the passport
+as a flame that grows day by day, and reward long streaks with
+rarer badge frames. Loss aversion does the work -- skipping a day
+is no longer invisible, it visibly shrinks something the user
+has built.
 """
 
 from pathlib import Path
 
-# The review, exactly as the dog dictated it. One line, one star,
-# zero patience left for the vacuum cleaner.
-#
-# Why it lands: the dog hands out a one-star verdict, then immediately
-# confesses to chasing the thing anyway. The rating says "never again",
-# the behaviour says "see you tomorrow" — that contradiction is the
-# whole joke, and it is pure dog logic: hate the noise, love the chase.
-ENTRY = "The vacuum: one star. Loud, eats my crumbs, shows up uninvited every single day. Would not recommend, but I do chase it, so take that as you will."
+# Why this sentence works: it ties the growth loop to something the
+# user already owns (their passport) instead of asking them to do
+# something new. A flame that grows is a small daily reward, and the
+# 7/30/100-day badge frames turn a habit into a collection -- both
+# push daily check-ins up, and every frame minted is another badge
+# mint. The sting of a broken streak is the retention mechanic:
+# people come back to protect what they have built, not just to earn
+# something new.
 
-TARGET = Path("/output/entry.txt")
+ENTRY = (
+    "Give every daily check-in a visible streak flame on the passport "
+    "that grows each day and unlocks a rarer badge frame at 7, 30 and "
+    "100 days, so missing a day visibly costs something."
+)
+
+OUT_PATH = Path("/output/entry.txt")
 
 
 def main() -> None:
-    """Print the review and write it to /output/entry.txt."""
-    TARGET.parent.mkdir(parents=True, exist_ok=True)
-    TARGET.write_text(ENTRY, encoding="utf-8")
+    OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    OUT_PATH.write_text(ENTRY, encoding="utf-8")
     print(ENTRY)
 
 
