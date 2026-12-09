@@ -1,22 +1,25 @@
-"""One Instant Noodle Pack, One Genius Upgrade.
+"""Late Again: The One-Line Excuse-Off.
 
-Writes the single best noodle upgrade line to /output/entry.txt.
-The trick is deliberately tiny: one egg, swirled in off the heat,
-so the broth turns silky instead of scrambling.
+Writes one (very formal) excuse for arriving late to /output/entry.txt.
+The excuse is a single sentence, well under the 140-character cap.
 """
 
 from pathlib import Path
 
-ENTRY = "Crack in one egg, swirl it through the broth off the heat, and the packet noodles turn into a silky restaurant ramen."
-# Why this line wins: one egg is the cheapest upgrade a home cook already
-# owns, "off the heat" is the one technique detail that keeps it silky
-# instead of rubbery, and "restaurant ramen" names the payoff outright.
+# Why this line lands: it opens by clearing the usual suspect (traffic was
+# fine), then escalates the bed from a lazy excuse into a bureaucrat that
+# filed paperwork — and the punchline concedes the bed actually argued
+# better than its owner, so the speaker loses to their own mattress.
+# The line itself: the bed filed the paperwork, and honestly, it won.
+ENTRY = "Traffic was fine, my bed filed a formal request to extend the meeting, and honestly, it had a better argument than I did."
+
+OUTPUT = Path("/output/entry.txt")
 
 
 def main() -> None:
-    target = Path("/output/entry.txt")
-    target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(ENTRY, encoding="utf-8")
+    """Make sure /output exists, then write the excuse and echo it."""
+    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+    OUTPUT.write_text(ENTRY, encoding="utf-8")
     print(ENTRY)
 
 
