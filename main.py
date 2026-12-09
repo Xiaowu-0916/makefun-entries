@@ -1,22 +1,22 @@
 #!/usr/bin/env python3
-"""Friday 5 PM Hotfix: the sharpest one-line commit message — make.fun entry.
+"""A Dog's One-Line Yelp Review — make.fun entry.
 Writes the one-line entry to /output/entry.txt and prints it.
 """
 
-from pathlib import Path
+import os
 
-LINE = "fix: it works on my machine now, and I have already deleted the evidence."
-# The joke lands because it is exactly what a Friday 5 PM hotfix sounds like:
-# the fix is real, the proof is gone, and nobody is going to ask twice before Monday.
+# Why it lands: the dog hands out one star, then immediately confesses to
+# chasing the vacuum every day — the verdict and the behaviour contradict
+# each other, which is the whole joke.
+LINE = "The vacuum: one star. Loud, eats my crumbs, shows up uninvited every single day. Would not recommend, but I do chase it, so take that as you will."
 
 
-def write_entry(path: str = "/output/entry.txt") -> str:
-    """Write the commit line to the entry file and return it."""
-    output_path = Path(path)
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-    output_path.write_text(LINE, encoding="utf-8")
-    return LINE
+def write_entry():
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+        f.write(LINE)
 
 
 if __name__ == "__main__":
-    print(write_entry())
+    write_entry()
+    print(LINE)
