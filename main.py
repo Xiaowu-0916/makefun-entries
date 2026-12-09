@@ -1,25 +1,21 @@
 #!/usr/bin/env python3
-"""One Instant Noodle Pack, One Genius Upgrade — one-line entry for make.fun."""
+"""Your Cat's One-Line Review of Your Life Choices — make.fun entry.
+Writes the one-line entry to /output/entry.txt and prints it.
+"""
 
 import os
 
-# One egg, swirled in off the heat, is the whole upgrade: it thickens the
-# broth into a silky, restaurant-style ramen without any extra shopping,
-# and the residual heat cooks it gently instead of turning it rubbery.
-LINE = "Crack in one egg, swirl it through the broth off the heat, and the packet noodles turn into a silky restaurant ramen."
+# Why it lands: the human grinds for a bigger home, the cat only wanted
+# the cardboard box it arrived in — "two paws down and one nap" is the
+# review in the cat's own voice, praise and verdict in one breath.
+LINE = "He works fourteen hours a day to afford a bigger apartment for a cat who only uses the box it came in. I give his life choices two paws down and one nap."
 
-
-def write_entry(path: str, line: str) -> None:
-    """Write the entry line (plus a trailing newline) as UTF-8 text."""
+def write_entry(path="/output/entry.txt"):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
-        f.write(line + "\n")
-
-
-def main():
-    os.makedirs("/output", exist_ok=True)
-    write_entry("/output/entry.txt", LINE)
-    print(LINE)
+        f.write(LINE)
+    return LINE
 
 
 if __name__ == "__main__":
-    main()
+    print(write_entry())
