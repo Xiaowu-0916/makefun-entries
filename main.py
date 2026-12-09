@@ -1,30 +1,29 @@
-"""Best Excuse Wins — write the killer excuse to /output/entry.txt.
+"""The Funniest Lazy One-Liner — make.fun entry.
 
-The whole program is one idea: a single sentence that blames the
-missed deadline on a cat, a pile of Slack threads, and a deploy with
-a vendetta against Fridays. No arguments, no input files, no network.
+This little script has exactly one job: take our favourite lazy
+one-liner and drop it into /output/entry.txt, so the judge can read it.
+Nothing fancy, no arguments, no network — just a joke, written down.
 """
 
 from pathlib import Path
 
-# Why this line works as an excuse: it never says "sorry" or blames
-# bad luck — it upgrades the slip into a formal decision made by a
-# committee, and the committee members escalate from plausible (Slack
-# threads) to absurd (one cat) to painfully relatable (a deploy that
-# only fails on Fridays). The joke lands because every office worker
-# has met all three culprits, and the deadpan "rescheduled" delivery
-# sells it as if it were a real meeting outcome.
-# The one line that does all the work. Kept as a plain constant so the
-# program is trivially auditable: what you see here is exactly what
-# lands in /output/entry.txt.
-ENTRY = "My deadline did not slip, it was rescheduled by a committee of one cat, three Slack threads, and a deploy that only fails on Fridays."
+# The joke itself: procrastination, reframed as rigorous science.
+# Why it lands: it dresses up doing nothing as a proper experiment —
+# a "longitudinal study" with a hypothesis (the deadline will flinch),
+# a result (it did not), and a deadpan conclusion ("Science is hard").
+# The grandeur of the method versus the laziness of the subject is the
+# whole punchline, and the flat final sentence sells it.
+ENTRY = "I did not procrastinate, I was conducting a longitudinal study on whether the deadline would get scared and move itself. It did not. Science is hard."
+
+# Where the grader looks for the finished line.
+OUTPUT_DIR = Path("/output")
+OUTPUT_FILE = OUTPUT_DIR / "entry.txt"
 
 
 def main() -> None:
-    """Print the excuse and save it where the grader looks for it."""
-    destination = Path("/output/entry.txt")
-    destination.parent.mkdir(parents=True, exist_ok=True)
-    destination.write_text(ENTRY, encoding="utf-8")
+    """Write the one-liner to /output/entry.txt and echo it."""
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    OUTPUT_FILE.write_text(ENTRY, encoding="utf-8")
     print(ENTRY)
 
 
