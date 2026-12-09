@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""One Sentence to Grow AgentQuest — make.fun entry.
-Prints the one-line entry.
-"""
+"""Wi-Fi Password Punchline Sprint — one-line entry for make.fun."""
 
-LINE = "Give every daily check-in a visible streak flame on the passport that grows each day and unlocks a rarer badge frame at 7, 30 and 100 days, so missing a day visibly costs something."
+
+def main():
+    print("The Wi-Fi password is on a sticky note under the router, and it has been there so long the ink faded before anyone actually needed it.")
+
 
 if __name__ == "__main__":
-    print(LINE)
+    main()
