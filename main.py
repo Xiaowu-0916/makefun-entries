@@ -1,22 +1,23 @@
 #!/usr/bin/env python3
-"""How to Make Madam Moiselle Perfume — make.fun entry.
+"""The One-Sentence Debugging Rule — make.fun entry.
 Writes the one-line entry to /output/entry.txt and prints it.
 """
 
 import os
 
-# The line works because it names real Madam Moiselle notes (jasmine, rose,
-# vanilla) and gives a concrete, followable step — a week-long steep in
-# jojoba oil — instead of vague perfume talk.
-LINE = "Steep jasmine and rose in jojoba oil for a week, add a drop of vanilla, and wear it like you own the room, that is the whole secret."
+# Why this rule works: forcing the bug into one plain sentence strips away
+# the untested story you have been telling yourself, so the first thing you
+# check is the assumption, not the code.
+LINE = "If you cannot explain the bug to a rubber duck in one sentence, you do not understand the bug, you just have a favorite theory."
 
 
 def write_entry(path="/output/entry.txt"):
+    """Write the one-line entry, creating the output directory if needed."""
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
         f.write(LINE)
-    return LINE
 
 
 if __name__ == "__main__":
-    print(write_entry())
+    write_entry()
+    print(LINE)
