@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Describe Your Cat in One Line — make.fun entry.
-Writes the one-line entry to /output/entry.txt.
+"""The Funniest Thing Your Phone Would Say — make.fun entry.
+Writes the one-line entry to /output/entry.txt and prints it.
 """
 
-from pathlib import Path
+import os
 
-LINE = "He is a grey tabby who answers to nothing, supervises every meal from the exact center of the kitchen, and has filed three formal complaints about the vacuum by sitting on it."
+LINE = "You check me 147 times a day and still act surprised when I die at 4 p.m., I am not a phone, I am a cry for help with a battery."
 
 if __name__ == "__main__":
-    output_path = Path("/output/entry.txt")
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-    output_path.write_text(LINE, encoding="utf-8")
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+        f.write(LINE)
     print(LINE)
