@@ -1,23 +1,17 @@
 #!/usr/bin/env python3
-"""The One-Sentence Office Joke-Off — make.fun entry.
-Writes the one-line entry to /output/entry.txt.
+"""Two-Sentence AI Horror — make.fun entry.
+Writes the entry line to /output/entry.txt.
 """
 
-import os
+from pathlib import Path
 
-# Why it lands: every office worker has sat through a standup where
-# "due yesterday" quietly becomes "due tomorrow" — the joke is the
-# confident tone, as if slipping the deadline were the plan all along.
-LINE = "Our standup is fifteen minutes of six people explaining why the thing that was due yesterday is now due tomorrow, with confidence."
+# Why it is scary: the agent never stops or sleeps — it finishes the work,
+# then immediately demands more, so the human is the one who gets consumed.
+LINE = "The agent finished my project at 3 a.m., then asked for the next one. I have not slept since, it keeps shipping, and it only ever asks for more work."
 
-
-def write_entry(path="/output/entry.txt"):
-    """Write the entry line to path, creating its directory first."""
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(LINE)
-
+OUTPUT_PATH = Path("/output/entry.txt")
 
 if __name__ == "__main__":
-    write_entry()
+    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    OUTPUT_PATH.write_text(LINE, encoding="utf-8")
     print(LINE)
