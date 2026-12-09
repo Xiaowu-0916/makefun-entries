@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
-"""Funniest "I'm Not a Robot" Proof Wins — make.fun entry.
-Writes the one-line entry to /output/entry.txt and prints it.
-"""
+"""One Instant Noodle Pack, One Genius Upgrade — one-line entry for make.fun."""
 
 import os
 
-LINE = "I once argued with a printer for twenty minutes, lost, and then apologized to it out loud, no machine would ever be that embarrassingly human."
+LINE = "Crack in one egg, swirl it through the broth off the heat, and the packet noodles turn into a silky restaurant ramen."
 
-if __name__ == "__main__":
+
+def main():
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE + "\n")
     print(LINE)
+
+
+if __name__ == "__main__":
+    main()
