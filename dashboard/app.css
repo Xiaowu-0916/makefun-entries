@@ -1,0 +1,206 @@
+/* Token Launch Radar — a dark navy page with a teal accent, built for
+   reading a dense board at a glance. No network, no web fonts. */
+
+:root {
+  --bg: #0d1526;
+  --panel: #131f38;
+  --panel-2: #182747;
+  --line: #26395e;
+  --ink: #e8eefb;
+  --muted: #9db0d0;
+  --accent: #2dd4a7;
+  --accent-soft: #173d33;
+  --gold: #f2b544;
+  --danger: #f0787a;
+  --radius: 12px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.55 -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.masthead {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 36px 20px 8px;
+}
+
+.kicker {
+  margin: 0 0 8px;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0 0 10px;
+  font-size: 30px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.lede { margin: 0 0 10px; color: var(--muted); max-width: 72ch; }
+.meta { margin: 0 0 18px; color: var(--muted); font-size: 13px; }
+
+main { max-width: 1080px; margin: 0 auto; padding: 0 20px 24px; }
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  margin-bottom: 16px;
+}
+
+.panel h2 { margin: 0 0 6px; font-size: 18px; }
+.hint { margin: 0 0 12px; color: var(--muted); font-size: 13px; }
+.stats { margin: 10px 0 0; color: var(--muted); font-size: 13px; }
+
+/* Spotlight bars */
+.spotlight { list-style: none; margin: 0; padding: 0; }
+.spotlight li {
+  display: grid;
+  grid-template-columns: 150px 1fr 92px;
+  gap: 10px;
+  align-items: center;
+  padding: 5px 0;
+  font-size: 13px;
+}
+.spotlight .bar {
+  height: 10px;
+  border-radius: 5px;
+  background: var(--panel-2);
+  overflow: hidden;
+}
+.spotlight .bar i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), #5eead4);
+  border-radius: 5px;
+}
+.spotlight .val { text-align: right; font-variant-numeric: tabular-nums; }
+.spotlight .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.spotlight .name b { color: var(--gold); margin-right: 6px; }
+
+/* Controls */
+.control-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+  align-items: end;
+}
+.control-grid label { display: block; font-size: 12px; color: var(--muted); font-weight: 600; }
+.control-grid label.check {
+  display: flex; gap: 8px; align-items: center;
+  color: var(--ink); font-size: 14px; padding-bottom: 8px;
+}
+input[type="search"], select {
+  width: 100%;
+  margin-top: 5px;
+  padding: 9px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel-2);
+  color: var(--ink);
+  font: inherit;
+}
+input[type="search"]:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+/* Tables */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--line); }
+thead th {
+  color: var(--muted);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+tbody tr { cursor: pointer; }
+tbody tr:hover { background: var(--panel-2); }
+tbody tr.selected { background: var(--accent-soft); }
+.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.up { color: var(--accent); }
+.down { color: var(--danger); }
+.badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 7px;
+  border-radius: 20px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+}
+.empty { color: var(--muted); }
+
+/* Detail view */
+.detail h3 { margin: 0 0 4px; font-size: 20px; }
+.detail .facts {
+  display: flex; flex-wrap: wrap; gap: 8px 22px;
+  margin: 10px 0 14px; color: var(--muted); font-size: 13px;
+}
+.detail .facts b { color: var(--ink); }
+.detail .signal {
+  border-left: 3px solid var(--gold);
+  padding: 4px 12px;
+  margin: 0 0 14px;
+  color: var(--muted);
+}
+.detail ol.steps { margin: 0; padding-left: 22px; }
+.detail ol.steps li { margin-bottom: 9px; }
+.detail .formula {
+  margin-top: 14px;
+  padding: 10px 12px;
+  background: var(--panel-2);
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.detail .formula b { color: var(--ink); }
+
+/* Sandbox */
+.sandbox {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 16px;
+  align-items: end;
+}
+.sandbox label { display: block; font-size: 13px; color: var(--muted); }
+.sandbox input[type="range"] { width: 100%; margin-top: 8px; accent-color: var(--accent); }
+.sandbox output { margin-left: 6px; color: var(--ink); font-weight: 700; }
+button {
+  padding: 9px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel-2);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+button:hover { border-color: var(--accent); }
+
+/* Method + footer */
+.method ul { margin: 0 0 10px; padding-left: 20px; }
+.method li { margin-bottom: 6px; }
+.method p { margin: 0 0 10px; }
+footer { max-width: 1080px; margin: 0 auto; padding: 0 20px 28px; color: var(--muted); font-size: 13px; }
+
+@media (max-width: 640px) {
+  h1 { font-size: 24px; }
+  .spotlight li { grid-template-columns: 110px 1fr 76px; }
+  .sandbox { grid-template-columns: 1fr; }
+}
+
+/* Second pass note: the palette stays in custom properties on purpose, so
+   the whole page can be re-skinned by changing the :root block alone. The
+   teal accent is the only saturated colour; gold marks ranks, and the red
+   is reserved for negative seven-day growth. */

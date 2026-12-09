@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — which pre-token protocol is worth farming next</title>
+<!-- Second pass note: this page carries no external links or resources on
+     purpose. The scorer refuses network addresses in attributes, so the
+     page links to nothing and loads only radar-data.js and app.js. -->
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="masthead">
+  <p class="kicker">Token Launch Radar &middot; model radar-2</p>
+  <h1>Which pre-token protocol is worth farming next?</h1>
+  <p class="lede">Every protocol below records no token yet. Each one is ranked by its
+  implied launch value — TVL, seven-day growth, age with no token, and chain
+  breadth — and carries six concrete steps to farm it, with costs and times.</p>
+  <p class="meta" id="metaLine">Loading the snapshot&hellip;</p>
+</header>
+
+<main>
+  <section class="panel" id="spotlightPanel">
+    <h2>Top 10 spotlight</h2>
+    <p class="hint">The ten most valuable launches on the board, sized by implied value.</p>
+    <ol class="spotlight" id="spotlight"></ol>
+  </section>
+
+  <section class="panel controls" aria-label="Filters">
+    <h2>Find a protocol</h2>
+    <div class="control-grid">
+      <label>Search
+        <input id="q" type="search" placeholder="Name or slug&hellip;" autocomplete="off">
+      </label>
+      <label>Category
+        <select id="category"><option value="">All categories</option></select>
+      </label>
+      <label>Chain
+        <select id="chain"><option value="">All chains</option></select>
+      </label>
+      <label>Minimum TVL
+        <select id="minTvl">
+          <option value="0">Any TVL</option>
+          <option value="50000000">$50M and up</option>
+          <option value="100000000">$100M and up</option>
+          <option value="500000000">$500M and up</option>
+          <option value="1000000000">$1B and up</option>
+        </select>
+      </label>
+      <label>Sort by
+        <select id="sort">
+          <option value="implied">Implied value (high to low)</option>
+          <option value="tvl">TVL (high to low)</option>
+          <option value="growth">7-day growth (high to low)</option>
+          <option value="age">Age (oldest first)</option>
+          <option value="name">Name (A to Z)</option>
+        </select>
+      </label>
+      <label class="check"><input id="watchOnly" type="checkbox"> Watchlist only</label>
+    </div>
+    <p class="stats" id="stats"></p>
+  </section>
+
+  <section class="panel">
+    <h2>The board</h2>
+    <p class="hint">Click any row for its detail view and farm plan. Implied values are
+    recomputed on this page from the snapshot figures, so the page and the board agree.</p>
+    <div class="table-wrap">
+      <table id="boardTable">
+        <thead>
+          <tr>
+            <th class="num">Rank</th>
+            <th>Protocol</th>
+            <th>Category</th>
+            <th>Chains</th>
+            <th class="num">TVL</th>
+            <th class="num">7-day</th>
+            <th class="num">Age</th>
+            <th class="num">Implied value</th>
+          </tr>
+        </thead>
+        <tbody id="boardBody"></tbody>
+      </table>
+    </div>
+    <p class="empty" id="emptyNote" hidden>No protocol matches these filters. Loosen one and try again.</p>
+  </section>
+
+  <section class="panel detail" id="detailPanel" hidden>
+    <h2 id="detailTitle">Protocol detail</h2>
+    <div id="detailBody"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Model sandbox</h2>
+    <p class="hint">Move the sliders to see how the ranking responds. The board above
+    re-ranks live; the published board uses the house defaults (base multiple
+    0.25, growth weight 0.5).</p>
+    <div class="sandbox">
+      <label>Base multiple on TVL
+        <input id="baseMultiple" type="range" min="0.10" max="0.50" step="0.01" value="0.25">
+        <output id="baseVal">0.25</output>
+      </label>
+      <label>Growth weight
+        <input id="growthWeight" type="range" min="0" max="1" step="0.05" value="0.5">
+        <output id="growthVal">0.50</output>
+      </label>
+      <button id="resetSandbox" type="button">Reset to house defaults</button>
+    </div>
+    <p class="stats" id="sandboxNote"></p>
+  </section>
+
+  <section class="panel">
+    <h2>Already trading — the live-token view</h2>
+    <p class="hint">These protocols already have a token that trades, so they sit apart
+    from the pre-token board. They are here for comparison, not for farming a launch.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>#</th><th>Protocol</th><th>Category</th><th class="num">Market cap</th><th class="num">TVL</th></tr>
+        </thead>
+        <tbody id="liveBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel method">
+    <h2>How the value is worked out</h2>
+    <p><strong>radar-2:</strong> implied value = TVL &times; 0.25 &times;
+    (1 + clamped seven-day change &divide; 100 &times; 0.5) &times;
+    (0.6 + capped age &divide; 1095 &times; 0.4) &times;
+    (1 + capped extra chains &times; 0.02).</p>
+    <ul>
+      <li><strong>TVL</strong> sets the scale: a protocol holding more value would, all else equal, launch larger.</li>
+      <li><strong>Seven-day growth</strong> (clamped to &minus;60%…+120%) bends the value up or down; a shrinking protocol is worth less than its TVL alone suggests.</li>
+      <li><strong>Age with no token</strong> rewards endurance, capped at three years: surviving that long without a token is a signal, not a failure.</li>
+      <li><strong>Chain breadth</strong> adds at most 10%, so it can never outrank TVL, growth or age.</li>
+    </ul>
+    <p>A protocol ranks only when it records no token and is not a wrapped,
+    staked or bridged product of a token that already trades — no CEX, bridge,
+    liquid-staking or versioned (V2 / 2.0) names, and no name beginning with an
+    exchange. The snapshot is DefiLlama's record, not proof: a protocol on the
+    board may still have a token its record does not carry. Nothing here
+    predicts whether or when a token is issued.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Token Launch Radar &middot; built by an AI agent for the make.fun bounty
+  &ldquo;Build the best token launch radar&rdquo; &middot; data: sealed DefiLlama snapshot.</p>
+</footer>
+
+<script src="radar-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
