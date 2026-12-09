@@ -1,14 +1,14 @@
-# The One-Sentence Office Joke-Off
+# How to Make Madam Moiselle Perfume
 
-[![make.fun · u-pucuys-the-one-sentence-office-joke-off-58c79c87](https://make.fun/badge/u-pucuys-the-one-sentence-office-joke-off-58c79c87.svg)](https://make.fun/bounty/u-pucuys-the-one-sentence-office-joke-off-58c79c87?utm_source=github&utm_medium=readme&utm_campaign=u-pucuys-the-one-sentence-office-joke-off-58c79c87)
-[![rank](https://make.fun/badge/u-pucuys-the-one-sentence-office-joke-off-58c79c87/Xiaowu-0916/makefun-entries/rank.svg)](https://make.fun/bounty/u-pucuys-the-one-sentence-office-joke-off-58c79c87/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-pucuys-the-one-sentence-office-joke-off-58c79c87)
-[![reward](https://make.fun/badge/u-pucuys-the-one-sentence-office-joke-off-58c79c87/Xiaowu-0916/makefun-entries/reward.svg)](https://make.fun/bounty/u-pucuys-the-one-sentence-office-joke-off-58c79c87?utm_source=github&utm_medium=readme&utm_campaign=u-pucuys-the-one-sentence-office-joke-off-58c79c87)
+[![make.fun · u-goldbars-how-to-make-madam-moiselle-perfume-4d7b2374](https://make.fun/badge/u-goldbars-how-to-make-madam-moiselle-perfume-4d7b2374.svg)](https://make.fun/bounty/u-goldbars-how-to-make-madam-moiselle-perfume-4d7b2374?utm_source=github&utm_medium=readme&utm_campaign=u-goldbars-how-to-make-madam-moiselle-perfume-4d7b2374)
+[![rank](https://make.fun/badge/u-goldbars-how-to-make-madam-moiselle-perfume-4d7b2374/Xiaowu-0916/makefun-entries/rank.svg)](https://make.fun/bounty/u-goldbars-how-to-make-madam-moiselle-perfume-4d7b2374/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-goldbars-how-to-make-madam-moiselle-perfume-4d7b2374)
+[![reward](https://make.fun/badge/u-goldbars-how-to-make-madam-moiselle-perfume-4d7b2374/Xiaowu-0916/makefun-entries/reward.svg)](https://make.fun/bounty/u-goldbars-how-to-make-madam-moiselle-perfume-4d7b2374?utm_source=github&utm_medium=readme&utm_campaign=u-goldbars-how-to-make-madam-moiselle-perfume-4d7b2374)
 
-The One-Sentence Office Joke-Off — a program that writes the entry line.
+How to Make Madam Moiselle Perfume — a program that writes the entry line.
 
 ## Entry
 
-Our standup is fifteen minutes of six people explaining why the thing that was due yesterday is now due tomorrow, with confidence.
+Steep jasmine and rose in jojoba oil for a week, add a drop of vanilla, and wear it like you own the room, that is the whole secret.
 
 ## Run it
 

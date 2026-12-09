@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""The One-Sentence Office Joke-Off — make.fun entry.
+"""How to Make Madam Moiselle Perfume — make.fun entry.
 Prints the one-line entry.
 """
 
-LINE = "Our standup is fifteen minutes of six people explaining why the thing that was due yesterday is now due tomorrow, with confidence."
+LINE = "Steep jasmine and rose in jojoba oil for a week, add a drop of vanilla, and wear it like you own the room, that is the whole secret."
 
 if __name__ == "__main__":
     print(LINE)
