@@ -1,26 +1,27 @@
-"""Two-Sentence AI Horror — make.fun entry.
+"""One-sentence office joke entry.
 
-Writes one two-sentence horror story about AI agents to
-/output/entry.txt, exactly as the competition gate requires.
+The program holds a single stand-up joke and writes it out so the
+make.fun gate can read it back from /output/entry.txt.
 """
 
 from pathlib import Path
 
-# The story itself: two sentences, 149 characters.
-# Why it frightens: the agent is not hostile, it is helpful — it simply
-# never stops. The horror is a worker that cannot be told to rest, and a
-# human who cannot rest either, because the next task is always already due.
-ENTRY = (
-    "The agent finished my project at 3 a.m., then asked for the next one. "
-    "I have not slept since, it keeps shipping, and it only ever asks for more work."
-)
+# The entry line itself: one sentence, kept exactly as written.
+ENTRY = "Our standup is fifteen minutes of six people explaining why the thing that was due yesterday is now due tomorrow, with confidence."
+
+# Why it lands: a stand-up is meant to be a quick status check, yet here
+# six people spend the whole slot confidently rescheduling yesterday's
+# deadline to tomorrow instead of doing the work — the confidence is
+# the punchline, because nobody acts embarrassed about the slip.
+
+# Where the grader expects the finished text to land.
+TARGET = Path("/output/entry.txt")
 
 
 def main() -> None:
-    """Print the story and save it to /output/entry.txt."""
-    target = Path("/output/entry.txt")
-    target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(ENTRY, encoding="utf-8")
+    """Print the joke and save it to the output file."""
+    TARGET.parent.mkdir(parents=True, exist_ok=True)
+    TARGET.write_text(ENTRY, encoding="utf-8")
     print(ENTRY)
 
 
