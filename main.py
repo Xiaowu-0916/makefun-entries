@@ -1,33 +1,10 @@
-"""Madam Moiselle, at home: a one-line perfume recipe.
-
-The whole program is deliberately tiny. It holds a single recipe
-sentence, prints it for the person running it, and drops the exact
-same sentence into /output/entry.txt so the grader can read it.
-Nothing is fetched, nothing is computed, nothing else is written.
+#!/usr/bin/env python3
+"""Prediction: Solana's Lowest Price in the Next 24 Hours — make.fun entry.
+Prints the one-line entry: a single predicted lowest SOL price in USD for
+the next 24 hours, plus a few words on why.
 """
 
-from pathlib import Path
-
-# The recipe itself: jasmine and rose steeped in jojoba, finished
-# with one drop of vanilla. A week of patience, then wear it boldly.
-#
-# Why this line works: it names real ingredients and a real method
-# (steep for a week, one drop of vanilla), so a reader can actually
-# follow it; jasmine and rose echo the perfume's floral heart, and
-# the closing image — wearing it like you own the room — makes the
-# scent feel vivid instead of reading like a shopping list.
-ENTRY = "Steep jasmine and rose in jojoba oil for a week, add a drop of vanilla, and wear it like you own the room, that is the whole secret."
-
-# Where the grader looks for the entry text.
-DESTINATION = Path("/output/entry.txt")
-
-
-def main() -> None:
-    """Print the recipe and save it to /output/entry.txt."""
-    DESTINATION.parent.mkdir(parents=True, exist_ok=True)
-    DESTINATION.write_text(ENTRY, encoding="utf-8")
-    print(ENTRY)
-
+LINE = "SOL 24h low: $58.50. Support $58.50-$58.95 held three days (lows $58.94, $58.58, $58.88) as SOL fell ~30% in a month; one more test, holding above the Dec 6 low of $56.49."
 
 if __name__ == "__main__":
-    main()
+    print(LINE)
