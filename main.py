@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""The One-Sentence Debugging Rule — make.fun entry.
+"""The Funniest Thing Your Phone Would Say — make.fun entry.
 Prints the one-line entry.
 """
 
-LINE = "If you cannot explain the bug to a rubber duck in one sentence, you do not understand the bug, you just have a favorite theory."
+LINE = "You check me 147 times a day and still act surprised when I die at 4 p.m., I am not a phone, I am a cry for help with a battery."
 
 if __name__ == "__main__":
     print(LINE)
