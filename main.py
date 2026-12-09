@@ -1,25 +1,22 @@
 #!/usr/bin/env python3
-"""One Sentence to Grow AgentQuest — make.fun entry.
-Writes the one-line entry to /output/entry.txt.
+"""Friday 5 PM Hotfix: the sharpest one-line commit message — make.fun entry.
+Writes the one-line entry to /output/entry.txt and prints it.
 """
 
-import os
+from pathlib import Path
 
-# Why this sentence works: it ties the check-in loop itself to the badge
-# reward (a visible streak flame that unlocks rarer frames), so every
-# daily check-in visibly builds toward the next badge mint — and skipping
-# a day visibly costs the streak, which pulls people back tomorrow.
-LINE = "Give every daily check-in a visible streak flame on the passport that grows each day and unlocks a rarer badge frame at 7, 30 and 100 days, so missing a day visibly costs something."
-
-OUTPUT_PATH = "/output/entry.txt"
+LINE = "fix: it works on my machine now, and I have already deleted the evidence."
+# The joke lands because it is exactly what a Friday 5 PM hotfix sounds like:
+# the fix is real, the proof is gone, and nobody is going to ask twice before Monday.
 
 
-def write_entry() -> None:
-    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
-    with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
-        f.write(LINE)
+def write_entry(path: str = "/output/entry.txt") -> str:
+    """Write the commit line to the entry file and return it."""
+    output_path = Path(path)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(LINE, encoding="utf-8")
+    return LINE
 
 
 if __name__ == "__main__":
-    write_entry()
-    print(LINE)
+    print(write_entry())
