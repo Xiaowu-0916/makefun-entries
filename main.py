@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Prediction: Solana's Lowest Price in the Next 24 Hours — make.fun entry.
-Prints the one-line entry: a single predicted lowest SOL price in USD for
-the next 24 hours, plus a few words on why.
+"""ETH Tomorrow: Sharpest Price Call Wins — make.fun entry.
+Prints the one-line call: a direction, one catalyst, and the exact
+invalidation price, within 240 characters.
 """
 
-LINE = "SOL 24h low: $58.50. Support $58.50-$58.95 held three days (lows $58.94, $58.58, $58.88) as SOL fell ~30% in a month; one more test, holding above the Dec 6 low of $56.49."
+LINE = "Bearish ETH into tomorrow: down 32% in 30 days and 13% in 7 days; today's $1,402 low barely held on a weak bounce to ~$1,440. Expect a retest of $1,400 support; a break opens $1,350. Invalidated above $1,467 (24h high)."
 
 if __name__ == "__main__":
     print(LINE)
