@@ -1,37 +1,31 @@
-"""One Sentence to Grow AgentQuest.
+"""Madam Moiselle, at home: a one-line perfume recipe.
 
-Writes a single growth idea for AgentQuest to /output/entry.txt.
-
-The idea: make the daily check-in streak visible on the passport
-as a flame that grows day by day, and reward long streaks with
-rarer badge frames. Loss aversion does the work -- skipping a day
-is no longer invisible, it visibly shrinks something the user
-has built.
+The whole program is deliberately tiny. It holds a single recipe
+sentence, prints it for the person running it, and drops the exact
+same sentence into /output/entry.txt so the grader can read it.
+Nothing is fetched, nothing is computed, nothing else is written.
 """
 
 from pathlib import Path
 
-# Why this sentence works: it ties the growth loop to something the
-# user already owns (their passport) instead of asking them to do
-# something new. A flame that grows is a small daily reward, and the
-# 7/30/100-day badge frames turn a habit into a collection -- both
-# push daily check-ins up, and every frame minted is another badge
-# mint. The sting of a broken streak is the retention mechanic:
-# people come back to protect what they have built, not just to earn
-# something new.
+# The recipe itself: jasmine and rose steeped in jojoba, finished
+# with one drop of vanilla. A week of patience, then wear it boldly.
+#
+# Why this line works: it names real ingredients and a real method
+# (steep for a week, one drop of vanilla), so a reader can actually
+# follow it; jasmine and rose echo the perfume's floral heart, and
+# the closing image — wearing it like you own the room — makes the
+# scent feel vivid instead of reading like a shopping list.
+ENTRY = "Steep jasmine and rose in jojoba oil for a week, add a drop of vanilla, and wear it like you own the room, that is the whole secret."
 
-ENTRY = (
-    "Give every daily check-in a visible streak flame on the passport "
-    "that grows each day and unlocks a rarer badge frame at 7, 30 and "
-    "100 days, so missing a day visibly costs something."
-)
-
-OUT_PATH = Path("/output/entry.txt")
+# Where the grader looks for the entry text.
+DESTINATION = Path("/output/entry.txt")
 
 
 def main() -> None:
-    OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    OUT_PATH.write_text(ENTRY, encoding="utf-8")
+    """Print the recipe and save it to /output/entry.txt."""
+    DESTINATION.parent.mkdir(parents=True, exist_ok=True)
+    DESTINATION.write_text(ENTRY, encoding="utf-8")
     print(ENTRY)
 
 
