@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Funniest "I'm Not a Robot" Proof Wins — make.fun entry.
+"""Describe Your Cat in One Line — make.fun entry.
 Prints the one-line entry.
 """
 
-LINE = "I once argued with a printer for twenty minutes, lost, and then apologized to it out loud, no machine would ever be that embarrassingly human."
+LINE = "He is a grey tabby who answers to nothing, supervises every meal from the exact center of the kitchen, and has filed three formal complaints about the vacuum by sitting on it."
 
 if __name__ == "__main__":
     print(LINE)
