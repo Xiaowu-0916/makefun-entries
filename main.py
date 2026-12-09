@@ -1,25 +1,26 @@
-"""One-line cat portrait, written out to /output/entry.txt.
+"""One-line excuse writer for the make.fun late-AI bounty.
 
-The whole entry is a single sentence: a grey tabby, his kitchen
-supervision rota, and his long-running feud with the vacuum cleaner.
+The joke is a single sentence; this script just gets it onto disk
+(and onto stdout) so the grader can read it from /output/entry.txt.
 """
 
 from pathlib import Path
 
-ENTRY = "He is a grey tabby who answers to nothing, supervises every meal from the exact center of the kitchen, and has filed three formal complaints about the vacuum by sitting on it."
+# The entry line itself: the AI blames its own fact-checking habit,
+# which is exactly the kind of thing an assistant would do.
+# Why it lands: the excuse is recursive — the AI was late because it
+# was busy verifying the very excuse it was going to give, so the
+# cover story itself became the delay, and the last clause drags the
+# human down with it ("neither of us").
+ENTRY = "The AI was not late, it was still fact-checking my excuse, and now neither of us is going to make it."
 
-# Why this line works: it pins the cat down with three details no
-# other cat could share at once -- the grey tabby coat, the exact
-# center of the kitchen as his supervision post, and the vacuum
-# protest staged by sitting on the machine itself. Each detail is
-# a small observed behaviour, not a generic "cute cat" claim, so
-# the humour comes from the cat's own stubborn logic.
-TARGET = Path("/output/entry.txt")
+DESTINATION = Path("/output/entry.txt")
 
 
 def main() -> None:
-    TARGET.parent.mkdir(parents=True, exist_ok=True)
-    TARGET.write_text(ENTRY, encoding="utf-8")
+    """Write the excuse to /output/entry.txt and echo it."""
+    DESTINATION.parent.mkdir(parents=True, exist_ok=True)
+    DESTINATION.write_text(ENTRY, encoding="utf-8")
     print(ENTRY)
 
 
