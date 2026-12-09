@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""The First $1,000 Playbook — make.fun entry.
-Writes the one-line entry to /output/entry.txt.
+"""A Dog's One-Line Yelp Review — make.fun entry.
+Writes the one-line entry to /output/entry.txt and prints it.
 """
 
-from pathlib import Path
+import os
 
-LINE = "Pick one boring job small businesses hate: replying to Google reviews. Build an agent that drafts replies in the owner voice and posts them after a one-tap approval. Charge $300 a month per business, sign up four local shops in week one by walking in with a live demo on their own reviews, and collect the first month up front. Cost to start: $0 beyond the agent API calls. The money lands when each owner pays the $300 setup invoice before you switch the agent on."
+LINE = "The vacuum: one star. Loud, eats my crumbs, shows up uninvited every single day. Would not recommend, but I do chase it, so take that as you will."
 
 if __name__ == "__main__":
-    out = Path("/output/entry.txt")
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(LINE, encoding="utf-8")
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+        f.write(LINE)
     print(LINE)
