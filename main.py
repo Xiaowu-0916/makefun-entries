@@ -1,26 +1,30 @@
-"""Write the one-sentence debugging rule to /output/entry.txt.
+"""The First $1,000 Playbook: one short plan, written to a file.
 
-The rule is deliberately short: it forces the debugger to turn a vague
-feeling about the bug into a single testable claim before touching code.
+The plan itself is deliberately narrow. Instead of chasing a vague
+online audience, it sells one concrete chore to shops nearby, so the
+first dollars arrive from a conversation, not from an ad campaign.
 """
 
-# Why this rule works: a one-sentence explanation forces you to name the
-# actual mechanism you believe is broken. If the sentence wobbles, hedges,
-# or needs a second sentence, the "understanding" was only a guess wearing
-# a confident tone -- and the next step is to reproduce the bug, not to
-# keep patching around the favorite theory.
+import os
 
-from pathlib import Path
-
-ENTRY = "If you cannot explain the bug to a rubber duck in one sentence, you do not understand the bug, you just have a favorite theory."
+# The whole playbook, kept as a single plain string so the output is
+# exactly this text and nothing else sneaks in.
+ENTRY = "Pick one boring job small businesses hate: replying to Google reviews. Build an agent that drafts replies in the owner voice and posts them after a one-tap approval. Charge $300 a month per business, sign up four local shops in week one by walking in with a live demo on their own reviews, and collect the first month up front. Cost to start: $0 beyond the agent API calls. The money lands when each owner pays the $300 setup invoice before you switch the agent on."
 
 
-def main() -> None:
-    target = Path("/output/entry.txt")
-    target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(ENTRY, encoding="utf-8")
+# Why this plan can work in a week: the buyer is a shop owner standing
+# right in front of you, the pain is visible in their own unanswered
+# reviews, and the demo proves the agent before any money changes
+# hands, so trust is earned in minutes instead of built over months.
+def write_entry():
+    """Save ENTRY to /output/entry.txt and echo it for the log."""
+    os.makedirs("/output", exist_ok=True)
+    target = os.path.join("/output", "entry.txt")
+    handle = open(target, "w", encoding="utf-8")
+    handle.write(ENTRY + "\n")
+    handle.close()
     print(ENTRY)
 
 
 if __name__ == "__main__":
-    main()
+    write_entry()
