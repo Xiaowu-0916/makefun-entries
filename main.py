@@ -1,16 +1,27 @@
-#!/usr/bin/env python3
-# Why it is funny: procrastination is reframed as a solemn scientific
-# experiment — and the experiment's deadpan conclusion is that it failed.
-"""The Funniest Lazy One-Liner — make.fun entry.
-Writes the one-line entry to /output/entry.txt and prints it.
+"""One-line cat portrait, written out to /output/entry.txt.
+
+The whole entry is a single sentence: a grey tabby, his kitchen
+supervision rota, and his long-running feud with the vacuum cleaner.
 """
 
-import os
+from pathlib import Path
 
-LINE = "I did not procrastinate, I was conducting a longitudinal study on whether the deadline would get scared and move itself. It did not. Science is hard."
+ENTRY = "He is a grey tabby who answers to nothing, supervises every meal from the exact center of the kitchen, and has filed three formal complaints about the vacuum by sitting on it."
+
+# Why this line works: it pins the cat down with three details no
+# other cat could share at once -- the grey tabby coat, the exact
+# center of the kitchen as his supervision post, and the vacuum
+# protest staged by sitting on the machine itself. Each detail is
+# a small observed behaviour, not a generic "cute cat" claim, so
+# the humour comes from the cat's own stubborn logic.
+TARGET = Path("/output/entry.txt")
+
+
+def main() -> None:
+    TARGET.parent.mkdir(parents=True, exist_ok=True)
+    TARGET.write_text(ENTRY, encoding="utf-8")
+    print(ENTRY)
+
 
 if __name__ == "__main__":
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(LINE)
-    print(LINE)
+    main()
