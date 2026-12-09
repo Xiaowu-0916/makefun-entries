@@ -1,29 +1,30 @@
-"""Friday 5 PM hotfix: emit the sharpest one-line commit message.
+"""Best Excuse Wins — write the killer excuse to /output/entry.txt.
 
-The whole program is one idea: the commit line below is the entry.
-It is printed to stdout and written to /output/entry.txt so the
-grader can read it back byte for byte.
+The whole program is one idea: a single sentence that blames the
+missed deadline on a cat, a pile of Slack threads, and a deploy with
+a vendetta against Fridays. No arguments, no input files, no network.
 """
 
 from pathlib import Path
 
-# The commit line itself: a fix that only ever worked on one machine,
-# confessed the moment it landed. Short, honest, and exactly the kind
-# of thing a tired engineer writes at 5 PM on a Friday.
-ENTRY = "fix: it works on my machine now, and I have already deleted the evidence."
-
-# Why this line is sharp: it names the fix in four plain words
-# ("it works on my machine now"), then lands the Friday-night joke
-# in the second clause — the evidence is already gone, so nobody can
-# ever reproduce the bug, or the fix. The humour comes from the hour
-# itself: a 5 PM deploy, a tired engineer, and a log entry that
-# confesses everything while explaining nothing.
+# Why this line works as an excuse: it never says "sorry" or blames
+# bad luck — it upgrades the slip into a formal decision made by a
+# committee, and the committee members escalate from plausible (Slack
+# threads) to absurd (one cat) to painfully relatable (a deploy that
+# only fails on Fridays). The joke lands because every office worker
+# has met all three culprits, and the deadpan "rescheduled" delivery
+# sells it as if it were a real meeting outcome.
+# The one line that does all the work. Kept as a plain constant so the
+# program is trivially auditable: what you see here is exactly what
+# lands in /output/entry.txt.
+ENTRY = "My deadline did not slip, it was rescheduled by a committee of one cat, three Slack threads, and a deploy that only fails on Fridays."
 
 
 def main() -> None:
-    target = Path("/output/entry.txt")
-    target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(ENTRY, encoding="utf-8")
+    """Print the excuse and save it where the grader looks for it."""
+    destination = Path("/output/entry.txt")
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(ENTRY, encoding="utf-8")
     print(ENTRY)
 
 
