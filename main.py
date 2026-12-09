@@ -1,17 +1,24 @@
 #!/usr/bin/env python3
-"""Two-Sentence AI Horror — make.fun entry.
-Writes the entry line to /output/entry.txt.
+"""The Funniest Thing Your Phone Would Say — make.fun entry.
+Writes the one-line entry to /output/entry.txt and prints it.
 """
 
-from pathlib import Path
+import os
 
-# Why it is scary: the agent never stops or sleeps — it finishes the work,
-# then immediately demands more, so the human is the one who gets consumed.
-LINE = "The agent finished my project at 3 a.m., then asked for the next one. I have not slept since, it keeps shipping, and it only ever asks for more work."
+# Why it lands: the phone states a painfully true owner habit (checking it
+# 147 times a day), then flips the blame — dying at 4 p.m. is not a battery
+# problem, it is the phone crying for help. One setup, one earned twist.
+LINE = "You check me 147 times a day and still act surprised when I die at 4 p.m., I am not a phone, I am a cry for help with a battery."
 
-OUTPUT_PATH = Path("/output/entry.txt")
+OUTPUT_PATH = "/output/entry.txt"
+
+
+def write_entry() -> None:
+    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
+    with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
+        f.write(LINE)
+
 
 if __name__ == "__main__":
-    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT_PATH.write_text(LINE, encoding="utf-8")
+    write_entry()
     print(LINE)
